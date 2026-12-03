@@ -346,7 +346,7 @@ float WaveFunctionPropagator::DoPropagation(Image* sum_image, Image* scattering_
         float total_shift_x = 0.0f; //-2.0f*pixel_size*cosf(beam_tilt_azimuth);//0.0f;
         float total_shift_y = 0.0f; //-2.0f*pixel_size*sinf(beam_tilt_azimuth);//0.0f;
         for ( int iSlab = 0; iSlab < nSlabs; iSlab++ ) {
-            SetFresnelPropagator(0.0f, propagator_distance[iSlab]);
+            SetFresnelPropagator(0.0f, propagator_distance[iSlab] / pixel_size); // propagator_distance is in Angstrom; CTF::SetDefocus expects pixels
 
             phase_grating[0].SetToConstant(0.0f);
             //		phase_grating[0].AddGaussianNoise(scattering_potential[iSlab].ReturnSumOfSquares(0.0f));
