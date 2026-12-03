@@ -148,7 +148,7 @@ void Water::SeedWaters3d( ) {
     //                                                                      (this->vol_nZ - (this->size_neighborhood * this->pixel_size))));
 
     // We want to add waters with a density == n_waters_lower_bound / volume in angstroms
-    const float probablity_of_water_in_voxel_octent = 1 - n_waters_lower_bound / float(this->vol_nX * this->vol_nY * this->vol_nZ * 8);
+    const float probablity_of_water_in_voxel_octent = 1.0 - n_waters_lower_bound / (double(this->vol_nX) * this->vol_nY * this->vol_nZ * 8.0);
 
     std::cerr << "probablity_of_water_in_voxel_octent " << probablity_of_water_in_voxel_octent << std::endl;
 
